@@ -99,10 +99,11 @@ export function processUnformattedData(data) {
     
     //For every innerArray I will start from the back and work my way forward 
     //until I'm either done with the array or I've gathered enough to fill 14 rows.
-    //I need start at innerArray.length - 15 because in order to calculate the yearly change I need one extra position to the left 
+    //I need start at innerArray.length - 15 because in order to calculate the yearly 
+    //change I need one extra position to the left 
     
-    //If the innerArray.length is < 14, there won't be enough data to do the last yearlyChange calculation. In that case push '-' for that 
-    //position.
+    //If the innerArray.length is < 14, there won't be enough data to do the last yearlyChange calculation. 
+    //In that case push '-' for that position.
 
     for (let i = innerArray.length - 1; i > innerArray.length - 15; i--) {
       //calculating the change
