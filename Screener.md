@@ -76,7 +76,7 @@ const rowColor = index % 2 ? 'screen-color' : 'screen-color screen-row'
 <br/>
 
 Each row has an `onClick` function named `handleClick` that sets the selected stock as the one in the redux store. Then, the stock profile is loaded and the user is sent to the `overviewpage`.
-```javascript
+```
 ...
 async function handleClick() {
   try {
