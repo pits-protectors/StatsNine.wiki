@@ -71,7 +71,7 @@ export default function Row({ stock, index }) {
 ...
 const rowColor = index % 2 ? 'screen-color' : 'screen-color screen-row'
 ...
-```javascript
+```
 
 <br/>
 
