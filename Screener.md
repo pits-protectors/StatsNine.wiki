@@ -17,9 +17,22 @@ useEffect(() => {
 }, [])
 ```
 
-
-
 `stocksMap` is an object used for rendering the individual rows of stock information with one stock per row by mapping through the keys of `stocksMap`.
+```
+function getTableBody(stocksMap) {
+  if (Object.keys(stocksMap).length) {
+    return Object.keys(stocksMap).map((stock, i) => (
+      <Row key={stock} stock={stocksMap[stock]} index={i} />
+    ))
+  } else {
+    return (
+      <tr>
+        <td>Hold tight while we find some companies for you...</td>
+      </tr>
+    )
+  }
+}
+```
 
 
 ## Row.js
