@@ -6,4 +6,4 @@ This is the component that renders the table with the stock data for the screene
 
 ## Row.js
 
-This is the component that renders each row of stock information per stock. 
+This is the component that renders each row of stock information per stock. Props named `stock` and `index` passed down from `Table.js` are used to render the information for each individual stock. `stock` is used to populate the row with information pertaining to the specific stock for the row. `index` is used to alternate the background color of adjacent rows by working with `className`. Each row has an `onClick` function named `handleClick` that sets the selected stock as the one in the redux store. Then, the stock profile is loaded and the user is sent to the `overviewpage`.
