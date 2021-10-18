@@ -4,6 +4,7 @@
 
 This is the component that renders the table with the stock data for the screener view. When the component mounts, data is fetched by making an axios call to the backend and saved to a variable named `fetchedMap`. `fetchedMap` is used to load the data into this component's local state named `stocksMap`. 
 ```
+...
 const [stocksMap, setStocksMap] = useState({})
 const [loaded, setLoaded] = useState(false)
 
@@ -15,6 +16,7 @@ useEffect(() => {
   }
   getStocksList()
 }, [])
+...
 ```
 
 `stocksMap` is an object used for rendering the individual rows of stock information with one stock per row by mapping through the keys of `stocksMap`.
@@ -34,7 +36,6 @@ function getTableBody(stocksMap) {
 }
 ```
 
-
 ## Row.js
 
 This is the component that renders each row of stock information per stock. Props named `stock` and `index` passed down from `Table.js` are used to render the information for each individual stock. 
@@ -43,7 +44,7 @@ export default function Row({ stock, index }) {
 ...
 ```
 
-`stock` is used to populate the row with information pertaining to the specific stock for the row. 
+`stock` is used to populate the row with information pertaining to the specific stock for the row. The following is just one column of the row for simplicity purposes.
 ```
 ...
 <td className="screen-border screen-num pcontainer">
@@ -57,5 +58,24 @@ export default function Row({ stock, index }) {
 ...
 ```
 
+`index` is used to alternate the background color of adjacent rows by working with `className`. 
+```
+...
+const rowColor = index % 2 ? 'screen-color' : 'screen-color screen-row'
+...
+```
 
-`index` is used to alternate the background color of adjacent rows by working with `className`. Each row has an `onClick` function named `handleClick` that sets the selected stock as the one in the redux store. Then, the stock profile is loaded and the user is sent to the `overviewpage`.
+Each row has an `onClick` function named `handleClick` that sets the selected stock as the one in the redux store. Then, the stock profile is loaded and the user is sent to the `overviewpage`.
+```
+...
+async function handleClick() {
+  try {
+    await dispatch(setCurrentStock(stock.symbol, stock.companyName))
+    await loadStockProfile()
+    await history.push('/overviewpage')
+  } catch (err) {
+    console.log(err)
+  }
+}
+...
+```
