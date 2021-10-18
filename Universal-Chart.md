@@ -21,7 +21,7 @@ To give some context to the further explanations, here is an example chart which
 
 Using the **UniversalChart** is as simple as placing or calling upon this component from your desired page and giving it some data. In the code snippet below, you will likely notice the **keys** and **dataset** props. These props are the data that the chart will use to render.
 
-```
+```javascript
  <UniversalChart
           className="stock-price-chart"
           keys={keys}
@@ -36,7 +36,7 @@ Both the **keys** and **dataset** props take in an array of items, in the case o
 <br/>
 
 For instance, in our example, we are providing the chart with a dataset that includes only one trace. That trace reflects the stock price and with that, we have chosen the *type* **'line'** to display for our chart. We have also given this **'line'** a *color* & *outline* color of blue, as well as a 30% transparent version of the same color for the inner *fill*. Finally, we have provided our line with an object property noted as **'values'** which in our example case resembles an array of prices to correspond with the array of keys provided earlier.
-```
+```javascript
 const dataset = []
 
 dataset.push({
