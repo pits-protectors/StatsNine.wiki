@@ -2,7 +2,7 @@
 -       Newsfeed component requires data from https://financialmodelingprep.com/ via IPA. It displays current news about the stock market. 
 -       StockPriceChart component requires data from https://financialmodelingprep.com/ via IPA. It displays S&P 500 history market (~20years) by time range.
 -       Welcome component displays a welcome message.
--       Calendar component is synchronized with the newsfeed component to render news of the date selected.
+-       Calendar component is synchronized with the newsfeed component to render news of selected date.
 
 
  ### Newsfeed in depth
